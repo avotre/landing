@@ -1,0 +1,61 @@
+/* Extracted from the original page. */
+:root {
+            --bg-carbon: #080a0f;
+            --crimson: #e11d48;
+            --emerald: #10b981;
+        }
+
+        body {
+            background-color: var(--bg-carbon);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .carbon-grid {
+            background-image:
+                linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                radial-gradient(circle at 70% 18%, rgba(225, 29, 72, 0.11), transparent 45%),
+                radial-gradient(circle at 20% 75%, rgba(16, 185, 129, 0.08), transparent 45%);
+            background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+        }
+
+        .glass-card {
+            background: rgba(16, 20, 29, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        #pi-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            touch-action: none;
+        }
+        #pi-canvas-container:active {
+            cursor: grabbing;
+        }
+
+        .pin-dot {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+        }
+        .pin-dot:hover {
+            transform: scale(1.22);
+            z-index: 10;
+        }
+
+        .bench-bar {
+            transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+        .led-pulse {
+            animation: pulseDot 1.6s ease-in-out infinite;
+        }
